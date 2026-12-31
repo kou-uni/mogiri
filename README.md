@@ -1,5 +1,7 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="brand/logo-on-dark.svg"><img src="brand/logo-on-light.svg" alt="mogiri" width="320"></picture>
 
+紹介ページ：https://kou-uni.github.io/mogiri/
+
 # mogiri（もぎり）
 
 **オンラインの会に、半券を。**
