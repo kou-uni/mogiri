@@ -1,4 +1,4 @@
-# 見本（../ticket/app.js）から「ちぎる舞台」だけを取り出し、本物につなぐ。見本を直したら、これを流し直す
+# 見本（../ticket/app.js）から「もぎる舞台」だけを取り出し、本物につなぐ。見本を直したら、これを流し直す
 import os,re
 d=os.path.dirname(os.path.abspath(__file__));s=open(os.path.join(d,'../../ticket/app.js'),encoding='utf-8').read()
 a=s.index('const stageOf=');b=s.index('// ── 配る');s=s[a:b]

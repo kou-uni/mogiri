@@ -2,12 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>もぎり</title>
-<meta name="claude:search" content="オンラインの会に半券を配る道具「もぎり」の紹介ページ。券のミシン目をなぞってちぎると入場でき、手元の半券にお礼のスタンプを押せる。会場に半券が積もる見本、主催者の手順、次の会へのつながり、自分の会の券を試作する欄がある。青・黄・緑・赤の大きな色面のポスターのような見た目。event ticket stub landing page.">
-<meta name="description" content="オンラインの会に、半券を。Discord に URL を1回貼るだけ。来た人はちぎって入り、お礼をスタンプで届けます。">
+<title>mogiri｜もっと、勉強会の実績を残そう</title>
+<meta name="claude:search" content="オンライン勉強会で半券を配る道具「mogiri」の紹介ページ。大きな券のミシン目をなぞってもぎると入場でき、手元の半券にお礼のスタンプを押せる。何度でももぎれて、毎回ちがう絵柄の券が出る。会場に半券が積もり、人数とお礼が実績になる見本、主催者の手順、次の会へのつながり、自分の会の券を試作する欄がある。青・黄・緑・赤の大きな色面のポスターのような見た目。event ticket stub landing page.">
+<meta name="description" content="オンライン勉強会で半券を配る道具です。来た人数とお礼が、開いた人の実績として残ります。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2b3a9e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310133a'/%3E%3Ccircle cx='16' cy='15' r='9' fill='%23f0b23a'/%3E%3Cpath d='M0 15h32' stroke='%232b3a9e' stroke-width='2.4' stroke-dasharray='2.4 2'/%3E%3C/svg%3E">
+<!--public-->
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Kaisei+Decol:wght@700&family=Shippori+Mincho+B1:wght@800&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -21,34 +22,38 @@
     <canvas id="cv" aria-hidden="true"></canvas>
     <noscript><img class="still" src="ken.webp" alt="夜汽車と月の絵の券。月のまん中を、ミシン目が横切っている" width="600" height="920"></noscript>
     <div id="grip"></div>
-    <header><a class="mark" href="#enter">もぎり</a><button id="snd" type="button" aria-pressed="false">音を出す</button></header>
+    <header><a class="mark" id="mark" href="#enter" aria-label="mogiri"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 38 19" aria-hidden="true"><path fill="#fffdf6" d="M26 0L26 1L27 1L27 2L26 2L26 3L27 3L27 5L26 5L26 6L27 6L27 7L26 7L26 9L27 9L27 10L26 10L26 11L27 11L27 13L26 13L26 14L27 14L27 15L1 15L1 14L0 14L0 1L1 1L1 0z"/><path fill="#10133a" d="M13 10L9 10L9 5L13 5zM12 6L10 6L10 9L12 9zM24 5L24 6L22 6L22 10L21 10L21 5zM4 10L3 10L3 5L8 5L8 10L7 10L7 6L6 6L6 10L5 10L5 6L4 6zM15 9L17 9L17 6L15 6zM14 5L18 5L18 12L14 12L14 11L17 11L17 10L14 10zM20 10L19 10L19 5L20 5zM19 3L20 3L20 4L19 4z"/><g transform="translate(26 0)"><g class="stub"><path fill="#ffc21a" d="M6 0L6 1L7 1L7 14L6 14L6 15L1 15L1 14L0 14L0 13L1 13L1 11L0 11L0 10L1 10L1 9L0 9L0 7L1 7L1 6L0 6L0 5L1 5L1 3L0 3L0 2L1 2L1 1L0 1L0 0z"/><path fill="#10133a" d="M4 10L3 10L3 5L4 5zM3 3L4 3L4 4L3 4z"/></g></g></svg></a><button id="snd" type="button" aria-pressed="false">音を出す</button></header>
     <div class="say" id="s0">
-      <h1><span>オンラインの会に、</span><span>半券を。</span></h1>
-      <p>Discord に URL を1回貼るだけ。来た人はちぎって入り、<span class="nb">お礼をスタンプで</span>届けます。</p>
-      <div class="go"><button class="pill" id="tear" type="button">ちぎって入る</button><small id="hint">ミシン目をなぞっても、ちぎれます</small></div>
+      <div id="lead">
+        <h1><span>もっと、</span><span>勉強会の</span><span>実績を</span><span>残そう！</span></h1>
+        <p>オンライン勉強会で半券を配る道具です。来た人数とお礼が、<span class="nb">開いた人の</span>実績として残ります。</p>
+      </div>
+      <button class="pill" id="tear" type="button">もぎって入る</button>
     </div>
+    <p id="hint">ここを横になぞる</p>
+    <button class="pill" id="again" type="button">もう一度もぎる</button>
     <div class="say" id="s1">
-      <h2><span>お礼は、</span><span>聞きながら押す。</span></h2>
-      <p>登録も名前もなしで、もう入れました。半券は手元に残ります。いいと思ったときに、何回でも。</p>
+      <h2>お礼は、聞きながら。</h2>
+      <p>登録も名前もなしで、もう入れました。<span class="nb">いいと思ったら</span>、何回でも。</p>
       <div class="keys" id="keys"></div>
-      <div class="go"><small id="mine" aria-live="polite">押すと、あなたの半券に残ります</small><button class="txt" id="again" type="button">もう一度ちぎる</button></div>
+      <small id="mine" aria-live="polite">押すと、あなたの半券に残ります</small>
     </div>
   </div>
 </section>
 
 <section id="hall">
   <canvas id="pile" role="img" aria-label="届いた半券が、会場の画面に積み重なっていく見本"></canvas>
-  <h2><span>ちぎった半券が、</span><span>会場に積もる。</span></h2>
+  <h2><span>人数とお礼が、</span><span>そのまま実績になる。</span></h2>
   <div class="foot">
-    <p class="big"><b id="n">24</b><span>人</span></p>
-    <div><p>会場に映しておくと、入った人の半券が降ってきて、その場で<span class="nb">スタンプが</span>押されます。何回押しても、数えるのは1人。開いた本人は押せず、順位も換金もありません。</p><small id="who">見本の24人です</small></div>
+    <div class="sum"><p class="big"><b id="n">24</b><span>人</span></p><ul id="kinds" aria-label="お礼を押した人の数"></ul></div>
+    <div><p>会場に映しておくと、入った人の半券が降ってきて、その場でスタンプが押されます。何回押しても、数えるのは1人。翌朝8時に自動で集計して、開いた人の記録に残します。</p><small id="who">見本の24人です</small></div>
   </div>
 </section>
 
 <section id="host">
   <h2><span>主催者は、URL を</span><span>1回貼るだけ。</span></h2>
   <div class="two">
-    <figure><blockquote>「夜の読書会」の半券です。ちぎって入ってください。途中で抜けても大丈夫です。<br>入場は 23:00 まで。<br><u>https://…/k/k7m2xw4pqa</u></blockquote><figcaption>題名と時刻を決めると、この文ができます</figcaption></figure>
+    <figure><blockquote>「夜の読書会」の半券です。<br>もぎって入ってください。途中で抜けても大丈夫です。<br>入場は 23:00 まで。<br><u>https://…/k/k7m2xw4pqa</u></blockquote><figcaption>題名と時刻を決めると、この文ができます</figcaption></figure>
     <p>貢献の申請も、承認の順番待ちも、手作業の集計もありません。遅れて来る人も、途中で抜ける人も、同じ URL から入れます。</p>
   </div>
   <div class="time" role="img" aria-label="20時に始まる会の例。入場できるのは19時30分から23時まで。お礼は翌朝8時まで押せて、8時に自動で集計される">
@@ -65,7 +70,7 @@
     <li><div></div><b>Discordの歩き方</b><span>ミナ さんが開いた会</span></li>
     <li><div></div><b>週末の植物観察</b><span>そこにいた、ソウ さんの会</span></li>
     <li><div></div><b>はじめての電子工作</b><span>そこにいた、カイ さんの会</span></li>
-    <li><div></div><b>はじめてのもぎり</b><span id="own">いま、あなたが持っている半券</span></li>
+    <li><div></div><b id="ownT">はじめてのもぎり</b><span id="own">いま、あなたが持っている半券</span></li>
   </ol>
 </section>
 
@@ -78,15 +83,25 @@
     <p>開いてみたい人は、このページを教えてくれた人に声をかけてください。券を発行するリンクをお渡しします。</p>
   </div>
   <div class="mine" id="ticket" role="img" aria-label="入れた題名でできた券"></div>
-  <footer><p>いま動いているのは、発行から翌朝の集計まで。使いながら固まったら、記録をブロックチェーンに刻み、コードも公開する予定です。</p></footer>
+  <footer>
+    <p>いま動いているのは、発行から翌朝の集計まで。記録をブロックチェーンに刻むのは、これからです。</p>
+    <p><a id="github" href="https://github.com/kou-uni/mogiri" target="_blank" rel="noopener">コードは GitHub で公開しています</a></p>
+    <details id="privacy" hidden><summary>このページの計測について</summary><p>どの動きがよく使われるかを知るために、Google Analytics で、もぎった回数・押したスタンプの種類・見た場面を数えています。Cookie を使います（EEA・英国・スイスでは使いません）。広告には使わず、入力した題名も送りません。止めたいときは<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google の停止用アドオン</a>を使えます。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google によるデータの扱い</a></p></details>
+  </footer>
 </section>
 
 </main>
-<script src="art.js"></script>
-<script src="draw.js"></script>
-<script src="gl.js"></script>
-<script src="oto.js"></script>
-<script src="pile.js"></script>
-<script src="lp.js"></script>
+<script src="js/art.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/oto.js"></script>
+<script src="js/koe.js"></script>
+<script src="js/pile.js"></script>
+<script src="js/base.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/gate.js"></script>
+<script src="js/hall.js"></script>
+<script src="js/page.js"></script>
+<script src="js/analytics.js"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@ p1.say({t:'put',edge,taps:[0,0,0,1,2,3,3,3,3]});await p1.get('ok');const s2=awai
 const p1b=new C(a.id,{t:'hi',me:m1});t('開き直しても続きから',(await p1b.get('me'))?.mine?.taps.length===9);
 const many=await Promise.all(Array.from({length:30},async()=>{const c=new C(a.id,{t:'hi',me:hex()});await c.get('me');c.say({t:'put',edge,taps:[3]});return(await c.get('ok'))?.no}));t('同時に30人来ても番号が重ならない',new Set(many).size===30&&Math.max(...many)===31,many.join());
 const h2=new C(a.id,{t:'hi',host:a.token});t('主催者の画面は31人',(await h2.get('host'))?.stubs.length===31);
-h2.say({t:'put',edge,taps:[]});t('発行した人はちぎれない',await h2.get('ok',500)===null);
+h2.say({t:'put',edge,taps:[]});t('発行した人はもぎれない',await h2.get('ok',500)===null);
 p1.say({t:'more'});t('参加者は延ばせない',await p1.get('k',500)===null);
 host.q=[];host.say({t:'more'});const k1=await host.get('k');t('1時間のびる',k1&&k1.k.gate-info.gate===H);t('参加者にも伝わる',(await p1.get('k'))?.k.gate===k1?.k.gate);
 p1.say('ping');t('生存確認に返事',!!await p1.get('pong'));

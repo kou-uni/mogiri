@@ -34,7 +34,7 @@ body='''<main><p id="net" role="status" hidden>つなぎ直しています</p>
 <div><p id="hint" aria-live="polite"></p><div id="act"></div></div></div></section>
 
 <section id="v-arrive"><div class="head"><div><p id="a-title" style="font-weight:700"></p><p class="num" id="a-num"><span id="a-n"></span><small>人</small></p></div><p class="cap" id="a-sum"></p></div>
-<div id="mytix"><a id="t-pic" href="#try" aria-label="ためしにちぎる"></a><div><p>リンクを開いた人には、この券が出ます。</p><a class="key line lnk" id="try" href="#try">ためしにちぎる</a></div></div>
+<div id="mytix"><a id="t-pic" href="#try" aria-label="ためしにもぎる"></a><div><p>リンクを開いた人には、この券が出ます。</p><a class="key line lnk" id="try" href="#try">ためしにもぎる</a></div></div>
 <div id="post"><div id="msg"></div><button class="key wide" id="copy">この文をコピー</button></div>
 <canvas id="pile" class="heapcv" role="img"></canvas><div class="kinds" id="kinds"></div>
 <a class="key wide lnk go" id="air" href="#live" style="margin-top:16px">会場に映す</a><p id="kids"></p>
@@ -46,14 +46,14 @@ body='''<main><p id="net" role="status" hidden>つなぎ直しています</p>
 <div id="l-box"><div id="l-wait"><div id="l-pic"></div><p id="l-w"></p></div></div>
 <div id="l-k"></div><div class="lb"><button class="txt" id="l-full">全画面にする</button><button class="txt" id="l-snd" aria-pressed="false">音を出す</button><a class="txt" id="l-x" href="#">とじる</a></div></section>
 
-<section id="v-see"><h2 id="s-t"></h2><p id="s-d" style="font-weight:700;margin-top:6px"></p><canvas id="s-cv" class="heapcv" role="img"></canvas><div id="s-pic"></div><p class="num" id="s-num"><span id="s-n"></span><small>人</small></p><div class="kinds" id="s-k"></div><p class="cap" style="margin-top:20px">半券は、会に入るときにちぎって、よかったところにスタンプを押せる券です。</p></section>
+<section id="v-see"><h2 id="s-t"></h2><p id="s-d" style="font-weight:700;margin-top:6px"></p><canvas id="s-cv" class="heapcv" role="img"></canvas><div id="s-pic"></div><p class="num" id="s-num"><span id="s-n"></span><small>人</small></p><div class="kinds" id="s-k"></div><p class="cap" style="margin-top:20px">半券は、会に入るときにもぎって、よかったところにスタンプを押せる券です。</p></section>
 
 <section id="v-keep"><div id="mk"><h2>集めた半券</h2><canvas id="m-cv" class="heapcv" role="img"></canvas><dl class="st" id="m-n"></dl><div class="kinds" id="m-k"></div><div class="acts"><button class="key wide" id="m-poster">シェアする</button><button class="key line wide" id="csv">数字を表で保存（CSV）</button></div></div>
-<div id="jk"><h2 id="k-h"></h2><p class="cap" id="k-none" style="margin-top:10px">会のリンクを開いてちぎると、半券がここにたまります。</p><canvas id="j-cv" class="heapcv" role="img"></canvas><dl class="st" id="j-n"></dl><div class="acts"><button class="key wide" id="poster">シェアする</button></div></div>
+<div id="jk"><h2 id="k-h"></h2><p class="cap" id="k-none" style="margin-top:10px">会のリンクを開いてもぎると、半券がここにたまります。</p><canvas id="j-cv" class="heapcv" role="img"></canvas><dl class="st" id="j-n"></dl><div class="acts"><button class="key wide" id="poster">シェアする</button></div></div>
 <div id="k-t"><h2 style="margin-top:34px">会のつながり</h2><ul class="tree" id="tree"></ul></div></section>
 
 <section id="v-none"><p id="none-t" style="font-weight:700;margin-top:24px"></p></section>
 <footer>半券帳は、この端末のブラウザの中に残ります。</footer></main>
 <dialog id="dlg" aria-labelledby="d-h"><div class="in"><div class="bar"><button class="txt" id="d-x">とじる</button></div><div id="d-b"></div></div></dialog>
 <script type="application/json" id="boot">null</script><script src="/app.js"></script>'''
-open(os.path.join(d,'page.html'),'w',encoding='utf-8').write('<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><link rel="icon" href="/icon.svg">\n<title>半券</title>\n'+'\n'.join(links)+'\n<style>'+css+'</style></head><body>'+body+'</body></html>\n');print('page.html ok')
+open(os.path.join(d,'page.html'),'w',encoding='utf-8').write('<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><link rel="icon" href="/icon.svg">\n<title>mogiri</title>\n'+'\n'.join(links)+'\n<style>'+css+'</style></head><body>'+body+'</body></html>\n');print('page.html ok')

@@ -95,7 +95,7 @@ function sheet(d,o,on='pts'){const c=mk(CW*K,CH*K),x=c.getContext('2d');x.scale(
  if(on.includes('s')){const t=o.taps||[],from=Math.max(0,t.length-10);t.slice(from).forEach((k,j)=>{const i=from+j,p=SP[i%10];seal(x,d,k,Math.min(p[0],d.vertical?350:560)+(i*7)%17-8,p[1]+(i*5)%15-7,((i*37)%31-15)*Math.PI/180,i===t.length-1?(o.pop||1):1,i)});
   if(o.no){const s=o.noPop||1;x.save();x.translate(d.vertical?104:508,d.vertical?736:876);x.rotate(-.12);x.scale(s,s);x.fillStyle=d.mark;rr(x,-66,-28,132,56,28);x.fill();x.fillStyle=d.seal;x.font=`900 32px ${UI}`;x.textAlign='center';x.textBaseline='middle';x.fillText(o.no+'人目',0,2);x.restore()}}
  x.restore();return c}
-// ちぎり跡：64点。-1〜1。主催者の半分と参加者の半分は、同じ列を共有する
+// もぎり跡：64点。-1〜1。主催者の半分と参加者の半分は、同じ列を共有する
 const N=64;function seeded(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function edgeFrom(seed){const r=seeded(seed),e=[];let v=0;for(let i=0;i<N;i++){v=v*.86+(r()-.5)*.85;e.push(Math.max(-1,Math.min(1,v)))}return e}
 const eAt=(e,u)=>{const p=u*(N-1),i=Math.min(N-2,Math.floor(p));return e[i]+(e[i+1]-e[i])*(p-i)};

@@ -26,13 +26,13 @@ function hear(m){if(m.k){KAI=S.p=m.k;skew=m.k.now-Date.now()}
  net();if(KAI.closed&&ws){const w=ws;ws=null;live=false;w.close()}}
 
 // ── 入る ─────────────────────────────
-const gateMsg=()=>KAI.closed||T()>=KAI.gate?`入場は ${until(KAI)} で締まりました`:KAI.full?'満員になりました':`${day(KAI.open)!==day(T())?md(KAI.open):''}${hm(KAI.open)} から、ちぎれます`;
-const hint=part=>{const h=KAI.host+' さん';$('hint').textContent=trial&&S.torn?'おためしなので、人数には入りません':S.torn?KAI.closed?(KAI.people>1?`${h}の会に、${KAI.people}人が集まりました`:`${h}の会に行きました`):S.no&&S.ok>=S.taps.length?h+(S.taps.length?'に届きました':'に「来たよ」が伝わりました'):'届けています':!canTear()?gateMsg():part?'続きから、ちぎれます':'ミシン目を、端からなぞる'};
+const gateMsg=()=>KAI.closed||T()>=KAI.gate?`入場は ${until(KAI)} で締まりました`:KAI.full?'満員になりました':`${day(KAI.open)!==day(T())?md(KAI.open):''}${hm(KAI.open)} から、もぎれます`;
+const hint=part=>{const h=KAI.host+' さん';$('hint').textContent=trial&&S.torn?'おためしなので、人数には入りません':S.torn?KAI.closed?(KAI.people>1?`${h}の会に、${KAI.people}人が集まりました`:`${h}の会に行きました`):S.no&&S.ok>=S.taps.length?h+(S.taps.length?'に届きました':'に「来たよ」が伝わりました'):'届けています':!canTear()?gateMsg():part?'続きから、もぎれます':'ミシン目を、端からなぞる'};
 const mine=()=>{const m=$('mine');if(m)m.textContent=S.taps.length?`スタンプ ${S.taps.length}回`:'いいなと思ったときに、何回でも。途中で抜けても大丈夫です'};
 const fresh=()=>{S.torn=false;S.taps=[];S.no=S.ok=0;S.edge=edgeFrom(Math.random()*65535|0)};
-const back=()=>{const r=el('div','row'),b=el('a','txt lnk','主催者の画面にもどる');b.id='back';b.href='#';if(S.torn){const g=el('button','txt','もう一度ちぎる');g.id='again';g.onclick=()=>{fresh();setup()};r.append(g)}r.append(b);return r};
+const back=()=>{const r=el('div','row'),b=el('a','txt lnk','主催者の画面にもどる');b.id='back';b.href='#';if(S.torn){const g=el('button','txt','もう一度もぎる');g.id='again';g.onclick=()=>{fresh();setup()};r.append(g)}r.append(b);return r};
 function act(){const a=$('act');a.replaceChildren();$('grip').hidden=!canTear();$('box').classList.toggle('torn',S.torn);hint();
- if(!S.torn){if(canTear()){const b=el('button','key wide','ちぎって入る');b.id='tear';b.style.marginTop='8px';b.onclick=auto;a.append(b)}if(trial)a.append(back());return}
+ if(!S.torn){if(canTear()){const b=el('button','key wide','もぎって入る');b.id='tear';b.style.marginTop='8px';b.onclick=auto;a.append(b)}if(trial)a.append(back());return}
  const r=el('div','row'),n=el('a','txt lnk','わたしも会を開く');n.id='go-child';n.href='#issue';r.append(n);const sh=()=>poster({t:'one',k:entry(ID)});
  if(KAI.closed&&!trial){if(KAI.share){const p=el('button','key wide','シェアする');p.id='share';p.style.marginTop='12px';p.onclick=sh;a.append(p)}a.append(r);return}
  if(KAI.share&&!trial){const p=el('button','txt','シェアする');p.id='share';p.onclick=sh;r.append(p)}
@@ -73,9 +73,9 @@ let ogBusy=null;const linkPic=now=>{if(!host||ogBusy||!live&&!KAI.closed)return 
  return ogBusy=(async()=>{try{const c=cardPic(KAI,mineP()),jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',.86)),r=await fetch(`/api/kai/${ID}/og`,{method:'PUT',headers:{...auth(),'content-type':'image/jpeg'},body:jpg});if(r.ok){KAI.ogv=(await r.json()).ogv;LS.set('og:'+ID,n);save()}}catch{}ogBusy=null})()};
 $('sh').onclick=async()=>{const on=!KAI.share,r=await fetch(`/api/kai/${ID}/share?on=${on?1:0}`,{method:'PUT',headers:auth()}).catch(()=>null);if(r?.ok){KAI=S.p=await r.json();save();sums()}};
 const kindRows=r=>{const m=Math.max(1,...r.all),R=rows(r),em=f=>(Math.max(1,...R.map(q=>f(q).length))*.62+.55).toFixed(2)+'em',col=`minmax(0,9.5em) 1fr ${em(q=>nf(q[1])+'人')} ${em(q=>nf(q[2])+'回')}`;return R.map(([t,p,c])=>{const d=el('div'),b=el('i');b.style.width=c/m*100+'%';d.style.gridTemplateColumns=col;d.append(el('span','',t),b,el('span','',nf(p)+'人'),el('span','',nf(c)+'回'));return d})};
-const msg=()=>`「${KAI.title}」の半券です。ちぎって入ってください。途中で抜けても大丈夫です。\n${day(KAI.at)!==day(T())?md(KAI.at)+hm(KAI.at)+' から。':''}入場は ${until(KAI)} まで。\n${location.origin}/k/${ID}`;
+const msg=()=>`「${KAI.title}」の半券です。\nもぎって入ってください。途中で抜けても大丈夫です。\n${day(KAI.at)!==day(T())?md(KAI.at)+hm(KAI.at)+' から。':''}入場は ${until(KAI)} まで。\n${location.origin}/k/${ID}`;
 function sums(){const r=num(stubs.map(q=>q.l)),n=r.n;$('a-title').textContent=KAI.title;$('a-num').hidden=!n;$('a-n').textContent=n;$('pile').hidden=!n;$('pile').setAttribute('aria-label',heapName(n));
- $('a-sum').textContent=!n?(KAI.closed?'おつかれさまでした。':'下の文を Discord に1回だけ貼ると、ちぎられた上半分がここに届きます。'):KAI.closed?`締めくくりました。${r.sum?`スタンプは合わせて${nf(r.sum)}回でした。`:''}`:`${KAI.full?'満員になりました。':''}${r.sum?`スタンプは合わせて${r.sum}回。`:''}届いた上半分の枚数が、そのまま人数です。`;
+ $('a-sum').textContent=!n?(KAI.closed?'おつかれさまでした。':'下の文を Discord に1回だけ貼ると、もぎられた上半分がここに届きます。'):KAI.closed?`締めくくりました。${r.sum?`スタンプは合わせて${nf(r.sum)}回でした。`:''}`:`${KAI.full?'満員になりました。':''}${r.sum?`スタンプは合わせて${r.sum}回。`:''}届いた上半分の枚数が、そのまま人数です。`;
  $('kinds').hidden=!r.sum;$('kinds').replaceChildren(...kindRows(r));$('air').hidden=KAI.closed&&!n;$('sh').setAttribute('aria-checked',!!KAI.share);
  $('kids').textContent=KAI.kids.length?`この会から生まれた会：${KAI.kids.map(x=>`「${x.title}」${x.host} さん`).join('、')}`:'';$('mytix').hidden=KAI.closed;$('post').hidden=KAI.closed||T()>=KAI.gate;$('msg').textContent=msg();$('a-next').hidden=!KAI.closed;$('a-poster').hidden=!n;gate()}
 function gate(){$('gate').hidden=KAI.closed;const early=T()<KAI.open,shut=T()>=KAI.gate;$('g-t').textContent=shut?`入場は ${until(KAI)} で締めました`:early?`${day(KAI.open)!==day(T())?md(KAI.open):''}${hm(KAI.open)} から入れます`:`入場は ${until(KAI)} まで`;$('g-s').textContent=`入った人は、${md(KAI.dawn)}${hm(KAI.dawn)} までお礼を押せます。`;$('open').hidden=!early;$('more').hidden=early;$('more').textContent=shut?'1時間あける':'1時間のばす';$('more').disabled=Math.max(KAI.gate,T())+36e5>KAI.at+12*36e5}
@@ -88,12 +88,14 @@ $('a-poster').onclick=async()=>{save();await linkPic(true);save();poster({t:'own
 
 // ── 会場に映す ───────────────────────────
 // 数字は、スタンプが押された瞬間に増える。人が多くて絵が追いつかない間は、届いた数をそのまま出す。減ることはない
-let airMax=KIND.map(()=>0);const airNum=()=>{const r=num((P2&&!P2.lag?P2.list.map(p=>p.l):stubs.map(q=>q.l)));airMax=r.all=r.all.map((v,k)=>Math.max(v,airMax[k]));r.n=stubs.length;const was=$('l-n').textContent;$('l-t').textContent=KAI.title;$('l-s').textContent=KAI.host+' さんの会';$('l-num').hidden=!r.n;$('l-n').textContent=r.n;$('l-wait').hidden=!!r.n;$('l-cv').setAttribute('aria-label',heapName(r.n));
+// 節目の歓声：10人ごとと、満員になった瞬間。画面を開いた時点の人数では鳴らさない。締めくくりは翌朝8時に自動でするので、鳴らさない
+let mile=null;const cheer=n=>{const v=[n/10|0,KAI.full?1:0];if(mile&&!KAI.closed&&(v[0]>mile[0]||v[1]>mile[1]))voice('hey');mile=v};
+let airMax=KIND.map(()=>0);const airNum=()=>{const r=num((P2&&!P2.lag?P2.list.map(p=>p.l):stubs.map(q=>q.l)));airMax=r.all=r.all.map((v,k)=>Math.max(v,airMax[k]));r.n=stubs.length;cheer(r.n);const was=$('l-n').textContent;$('l-t').textContent=KAI.title;$('l-s').textContent=KAI.host+' さんの会';$('l-num').hidden=!r.n;$('l-n').textContent=r.n;$('l-wait').hidden=!!r.n;$('l-cv').setAttribute('aria-label',heapName(r.n));
  const pop=e=>{if(!still.matches)e.animate([{transform:'scale(1.13)'},{transform:'scale(1.13)',offset:.4},{transform:'none'}],{duration:120})};if(r.n&&was&&was!==String(r.n))pop($('l-num'));
  const old=new Map([...$('l-k').children].map(d=>[d.dataset.t,d]));$('l-k').replaceChildren(...rows(r).map(([t,,c])=>{let d=old.get(t);if(!d){d=el('div');d.dataset.t=t;d.append(el('span','',t),el('b'))}const b=d.lastChild;if(b.textContent!==String(c)){if(b.textContent)pop(b);b.textContent=c}return d}))};
 let lock=null;const awake=async on=>{try{if(on){if(!document.hidden)lock=await navigator.wakeLock?.request('screen')}else{await lock?.release();lock=null}}catch{}};
-async function onair(){const d=DESIGNS[KAI.d];stageOf(d);await load(d,KAI.title+KAI.host+KIND.map(k=>k[0]).join(''));if(view!=='live')return;$('l-pic').replaceChildren(thumb(d,opt(KAI),720));$('l-w').textContent=T()<KAI.open?`${hm(KAI.open)} から入れます`:T()<KAI.gate&&!KAI.closed?'リンクを開いて、ちぎって入ってください':'';
- if(!P2){P2=Pile($('l-cv'),{pad:()=>{const a=$('v-live').getBoundingClientRect(),b=$('l-box').getBoundingClientRect();return[b.top-a.top,a.bottom-b.bottom]}});P2.onChange=()=>{if(view==='live')airNum()}}P2.set(mineP());airNum();awake(true);stir()}
+async function onair(){const d=DESIGNS[KAI.d];stageOf(d);await load(d,KAI.title+KAI.host+KIND.map(k=>k[0]).join(''));if(view!=='live')return;$('l-pic').replaceChildren(thumb(d,opt(KAI),720));$('l-w').textContent=T()<KAI.open?`${hm(KAI.open)} から入れます`:T()<KAI.gate&&!KAI.closed?'リンクを開いて、もぎって入ってください':'';
+ if(!P2){P2=Pile($('l-cv'),{pad:()=>{const a=$('v-live').getBoundingClientRect(),b=$('l-box').getBoundingClientRect();return[b.top-a.top,a.bottom-b.bottom]}});P2.onChange=()=>{if(view==='live')airNum()}}P2.set(mineP());mile=null;airNum();awake(true);stir()}
 let stirT=0;const stir=()=>{$('v-live').classList.add('mv');clearTimeout(stirT);stirT=setTimeout(()=>$('v-live').classList.remove('mv'),2600)};$('v-live').onpointermove=$('v-live').onpointerdown=stir;
 $('l-full').hidden=!document.documentElement.requestFullscreen;$('l-full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
 addEventListener('fullscreenchange',()=>$('l-full').textContent=document.fullscreenElement?'全画面をやめる':'全画面にする');

@@ -9,29 +9,31 @@ let AC=null,BUS=null,sound=true,owed=0;try{sound=localStorage.getItem('hanken-sn
 const heard=()=>sound&&AC?.state==='running';
 const sndLabel=(more='')=>{const on=heard();for(const i of['snd','l-snd']){const e=document.getElementById(i);if(e){e.setAttribute('aria-pressed',on);e.textContent=(on?'音を消す':'音を出す')+(on?more:'')}}};
 // iPhone では、会の音声（Discord など）を止めないように、混ざる種類の音として出す。その代わりマナーモードでは鳴らない
-function rouse(){if(!sound)return Promise.resolve();try{if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}AC=new(window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-10;c.knee.value=6;c.ratio.value=8;c.attack.value=.002;c.release.value=.12;BUS=AC.createGain();const v=AC.createGain();v.gain.value=.5;BUS.connect(c).connect(v).connect(AC.destination);AC.onstatechange=()=>{sndLabel();if(heard()&&owed&&performance.now()-owed<450)boom();owed=0}}return AC.state==='running'?Promise.resolve():AC.resume().catch(()=>{})}catch{return Promise.resolve()}}
+function rouse(){if(!sound)return Promise.resolve();try{if(!AC){try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}AC=new(window.AudioContext||window.webkitAudioContext)();const c=AC.createDynamicsCompressor();c.threshold.value=-10;c.knee.value=6;c.ratio.value=8;c.attack.value=.002;c.release.value=.12;BUS=AC.createGain();const v=AC.createGain();v.gain.value=.18;BUS.connect(c).connect(v).connect(AC.destination);AC.onstatechange=()=>{sndLabel();if(heard()&&owed&&performance.now()-owed<450)boom();owed=0};KOE.load(AC)}return AC.state==='running'?Promise.resolve():AC.resume().catch(()=>{})}catch{return Promise.resolve()}}
 for(const n of['pointerdown','pointerup','touchend','click','keydown'])addEventListener(n,e=>{if(!e.target.closest?.('#snd,#l-snd'))rouse()},{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC)rouse()});
-// 音の中身は oto.js。ここは鳴らすだけ
+// 音の中身は oto.js。ここは鳴らすだけ。全体の大きさは rouse の v（.18）で決める。会の話し声の後ろに下がる小ささにし、声の入った音はさらに .7 倍
 const POOL={},last={};let busy=[],deck=[],ripT=0,flip=0;
 function play(n,i=0,v=1){if(!heard())return;const k=n+i;let b=POOL[k];if(!b){const a=OTO.get(n,i);b=POOL[k]=AC.createBuffer(1,a.length,OTO.R);b.getChannelData(0).set(a)}
  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;g.gain.value=OTO.LV[n]*v;s.connect(g).connect(BUS);s.start();return{s,g,t:AC.currentTime,end:AC.currentTime+b.duration}}
 const vary=(n,v)=>{let i=Math.random()*3|0;if(i===last[n])i=(i+1)%3;last[n]=i;return play(n,i,v)};
+// 声（koe.js）：前の声が残っているうちは重ねない。会場の節目（hey）だけは飛ばさず、前の声が引くのを待って鳴らす
+let voiceT=0,heyT=0;const voice=n=>{const b=KOE.buf[n];if(!heard()||!b)return;const t=AC.currentTime,hey=n==='hey';if(t<(hey?heyT:voiceT))return;const s=AC.createBufferSource(),g=AC.createGain(),at=Math.max(t+KOE.at[n],voiceT);s.buffer=b;g.gain.value=.7;s.connect(g).connect(BUS);s.start(at);voiceT=at+b.duration*.7;if(hey)heyT=voiceT};
 // 半券が落ちる：何枚も続くときは、重なった数だけ1つずつを小さくする
 const land=()=>{if(!heard())return;const t=AC.currentTime;busy=busy.filter(e=>e>t);const d=vary('land',1/Math.sqrt(1+busy.length*.9));if(d)busy.push(d.end)};
 // お礼：DJ の2台のターンテーブルと同じで、フレーズは同時に2つまで。3つめが来たら、古いほうを切って次を鳴らす。直前（0.16秒以内）に押されていたら、ひと擦りだけ重ねる
-const thock=k=>{if(!heard())return;k=k in[0,0,0,0,0]?k:3;const t=AC.currentTime;deck=deck.filter(d=>d.end>t);if(deck.some(d=>t-d.t<.16)){const n=busy.filter(e=>e>t).length;const d=n<4&&vary('s'+k,1/Math.sqrt(1.6+n));if(d)busy.push(d.end);return}
+const thock=k=>{if(!heard())return;k=k in[0,0,0,0,0]?k:3;const t=AC.currentTime;if(k===4)voice('yeah');deck=deck.filter(d=>d.end>t);if(deck.some(d=>t-d.t<.16)){const n=busy.filter(e=>e>t).length;const d=n<4&&vary('s'+k,1/Math.sqrt(1.6+n));if(d)busy.push(d.end);return}
  while(deck.length>1){const d=deck.shift();d.g.gain.setTargetAtTime(0,t,.012);d.s.stop(t+.08)}const d=vary('t'+k,deck.length?.8:1);if(d)deck.push(d)};
 // 穴が1つ裂ける（指が速いほど高く）。前、後ろ、と交互に擦る
 const rip=F=>{const t=performance.now();if(t-ripT<66)return;ripT=t;play('rip',Math.round(Math.max(0,Math.min(1,F))*4)*2+(flip^=1),.65+.35*F)};
-function boom(){if(!heard()){owed=performance.now();return}play('boom')}
+function boom(){if(!heard()){owed=performance.now();return}play('boom');voice('fresh')}
 const chime=()=>play('chime');
 const ding=()=>play('ding');
 // 初めて鳴らすときに待たせないよう、手の空いたところで1つずつ作っておく
 OTO.names.forEach(([n,i],j)=>setTimeout(()=>OTO.get(n,i),900+j*40));
 $('snd').onclick=async()=>{sound=!heard();try{localStorage.setItem('hanken-snd',sound?'1':'0')}catch{}if(!sound){sndLabel();return}await rouse();const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent);sndLabel(ios?'（マナーモードでは鳴りません）':'');if(ios)setTimeout(()=>sndLabel(),5000);play('t0')};
 
-// ── ちぎる舞台 ─────────────────────────
+// ── もぎる舞台 ─────────────────────────
 const hex=h=>{h=h.slice(1);if(h.length===3)h=[...h].map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255)};
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=x=>1-(1-cl(x))**3,ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const G=Stage($('cv')),UP=70; // UP：上半分が飛び出せるように、舞台を上下に広げる分

@@ -7,7 +7,7 @@ const MAX_PEOPLE = 99, MAX_TAPS = 99, MAX_KIDS = 20;
 const MAX_OG = 400e3;
 const ID = /^[a-z2-9]{10}$/;
 
-// 1人分の記録は74文字（37バイト）。ちぎり跡 64点×4ビット ＋ 5種のスタンプの回数 各1バイト。
+// 1人分の記録は74文字（37バイト）。もぎり跡 64点×4ビット ＋ 5種のスタンプの回数 各1バイト。
 // 絵は、この記録と「会の番号・何人目か」だけから組み直せる（web/pile.js と同じ決まり）
 const step = v => Math.round((v + 1) * 7.5), level = v => Math.round((step(v) / 7.5 - 1) * 100) / 100;
 const count = taps => [0, 1, 2, 3, 4].map(k => taps.filter(t => t === k).length);
@@ -189,7 +189,7 @@ async function page(req, env, url, k, status = 200) {
   h.set('cache-control', 'no-store'); h.delete('etag');
   h.set('content-security-policy', `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' wss://${url.host} ws://${url.host}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`);
   h.set('referrer-policy', 'same-origin'); h.set('x-robots-tag', 'noindex'); h.set('x-content-type-options', 'nosniff');
-  const t = k ? `「${k.title}」の半券` : '半券', d = k ? `${when(k.at)}、${k.host} さんの会。${see ? n > 1 ? `${n}人が集まりました。` : '' : 'ちぎって入ってください。'}` : '勉強会で配る半券。ちぎって入り、タップでお礼を届けます。';
+  const t = k ? `「${k.title}」の半券` : 'mogiri', d = k ? `${when(k.at)}、${k.host} さんの会。${see ? n > 1 ? `${n}人が集まりました。` : '' : 'もぎって入ってください。'}` : '勉強会で配る半券。もぎって入り、タップでお礼を届けます。';
   const meta = { 'og:title': t, 'og:description': d, 'og:image': `${url.origin}/og/${k?.show && k.ogv ? `s/${k.show}.jpg?v=${k.ogv}` : `${k ? k.d : 0}.jpg`}`, 'og:url': url.origin + url.pathname, 'og:type': 'website', 'og:site_name': '半券' };
   return new HTMLRewriter()
     .on('title', { element(e) { e.setInnerContent(t); } })
