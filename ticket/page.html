@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>半券の見本</title>
+<meta name="claude:search" content="オンラインの勉強会で配る半券の、触れる見本。6種類の絵柄から1つ選んで配り、入る人はミシン目を指でなぞってちぎる。紙がめくれて光が漏れ、手元の半券に色と箔が乗る。スタンプでお礼を送り、届いた上半分の枚数で人数がわかる。半券帳と会の系譜も見られる。イベントのもぎり、参加証、カードパックの開封に似た動きの試作。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Kaisei+Decol:wght@700&family=Shippori+Mincho+B1:wght@800&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--stage:#2b3a9e;--on:#fff;--snap:cubic-bezier(.4,0,.2,1);--rise:cubic-bezier(.09,.25,.45,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--stage);color:var(--on);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip;word-break:auto-phrase;-webkit-tap-highlight-color:transparent;transition:background .3s var(--snap),color .3s var(--snap)}
+h1,h2,h3,p{margin:0}h1{font-size:18px;font-weight:900;line-height:1.2}h2{font-size:26px;font-weight:900;line-height:1.25}h3{font-size:18px;font-weight:900;line-height:1.35}
+a,button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+main{max-width:1040px;margin:auto;padding:14px 16px 40px;overflow-x:clip}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+nav{display:flex}nav a{display:grid;place-items:center;min-height:44px;padding:0 13px;text-decoration:none;font-weight:700;border-bottom:3px solid transparent}nav a[aria-current]{border-color:var(--on)}
+section{display:none;padding-top:10px}section.on{display:block}
+.key{min-height:50px;padding:8px 18px;border-radius:14px;background:var(--on);color:var(--stage);font-weight:900;line-height:1.3;transition:transform .13s var(--snap)}
+.key:active{transform:scale(.96);transition:none}.key.line{background:none;color:var(--on);box-shadow:inset 0 0 0 2px var(--on)}.key:disabled{opacity:.45}
+.wide{width:100%}.txt{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.cap{font-size:15px;max-width:34em}
+label{display:block;font-weight:700;font-size:14px;margin-top:12px}
+input{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 14px;border:0;border-radius:12px;background:#fff;color:#1a1626;font-size:17px;font-weight:700;color-scheme:light}
+/* 配る */
+#pick{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -16px 0;padding:14px calc(50% - 98px) 18px;scrollbar-width:none}#pick::-webkit-scrollbar{display:none}
+#pick button{flex:none;width:196px;scroll-snap-align:center;border-radius:9px;transform:scale(.88);opacity:.62;transition:transform .3s var(--rise),opacity .3s var(--rise)}#pick button[aria-checked=true]{transform:none;opacity:1}
+#pick canvas{display:block;width:100%;filter:drop-shadow(0 10px 14px #0005)}
+.dots{display:flex;justify-content:center;gap:2px}.dots button{width:44px;height:44px;display:grid;place-items:center}.dots i{width:24px;height:24px;border-radius:50%;border:3px solid var(--on)}.dots [aria-pressed=true] i{box-shadow:0 0 0 3px var(--stage),0 0 0 6px var(--on)}
+#msg{margin:16px 0 10px;padding:14px 16px;border-radius:4px 16px 16px;background:#fff;color:#1a1626;white-space:pre-line;overflow-wrap:anywhere;font-size:15px}
+/* 入る */
+#box{position:relative;margin:0 -16px;height:clamp(350px,calc(100svh - 212px),640px)}#cv{position:absolute;left:0;top:-70px;touch-action:pan-y}#box,#snd{transition:margin .45s var(--rise),top .45s var(--rise)}#box.torn{margin-top:calc(-1*var(--up,0px));margin-bottom:calc(-1*var(--dn,44px))}#box.torn #snd{top:var(--up,0px)}#act{min-height:190px;position:relative}#cv2{display:block;margin:auto;height:100%}
+#grip{position:absolute;touch-action:none;cursor:grab}
+#snd{position:absolute;right:12px;top:0;min-height:44px;font-size:14px;font-weight:700;z-index:2}
+#hint{text-align:center;font-weight:700;min-height:26px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.keys .key{animation:up .3s var(--rise) both}.keys .key:nth-child(2){animation-delay:.05s}.keys .key:nth-child(3){animation-delay:.1s}.keys .key:nth-child(4){animation-delay:.15s}.keys .key:nth-child(5){animation-delay:.2s;grid-column:1/-1}
+@keyframes up{from{transform:translateY(14px);opacity:0}}
+.row{display:flex;flex-wrap:wrap;gap:0 20px;justify-content:center;margin-top:6px}
+/* 届く */
+.head{display:flex;align-items:end;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.num{font-size:64px;line-height:1;font-weight:900}.num small{font-size:22px;margin-left:2px}
+#stubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px 12px;margin:16px 0 0;padding:0;list-style:none}
+#stubs li{font-size:14px;font-weight:700;line-height:1.35}#stubs canvas{display:block;width:100%;filter:drop-shadow(0 4px 5px #0004)}#stubs li.hit canvas{animation:hit .2s var(--snap)}
+@keyframes hit{from{transform:scale(1.05)}}@keyframes land{from{transform:translateY(46px) rotate(7deg);opacity:0}}#stubs li.me canvas{animation:land .5s var(--rise)}
+.kinds{margin-top:20px}.kinds div{display:grid;grid-template-columns:9.5em 1fr 3em;align-items:center;gap:10px;font-weight:700;font-size:15px;min-height:32px}.kinds i{height:12px;border-radius:6px;background:var(--on);transition:width .3s var(--rise)}.kinds span:last-child{text-align:right}
+.gate .key{flex:none}.gate{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:16px;border-top:2px solid var(--on)}
+/* ためる */
+#book{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:0;margin:12px -16px 0;padding:14px 16px 22px;scrollbar-width:none}#book::-webkit-scrollbar{display:none}
+#book button{flex:none;width:158px;margin-right:-26px;scroll-snap-align:center;transition:transform .2s var(--rise)}#book button:nth-child(odd){transform:rotate(-3deg)}#book button:nth-child(even){transform:rotate(2.4deg) translateY(8px)}#book button:last-child{margin-right:0}
+#book canvas{display:block;width:100%;filter:drop-shadow(0 8px 9px #0005)}
+.tree,.tree ul{list-style:none;margin:0;padding:0}.tree{margin-top:10px}.tree ul{margin-left:20px;border-left:3px solid var(--on)}.tree ul li{padding-left:18px;position:relative}
+.tree ul li::before{content:"";position:absolute;left:0;top:44px;width:13px;border-top:3px solid var(--on)}.tree ul>li:last-child::after{content:"";position:absolute;left:-3px;top:47px;bottom:0;width:3px;background:var(--stage)}
+.node{display:flex;align-items:center;gap:14px;min-height:88px;text-align:left;width:100%;padding:6px 0}.node canvas,.node .void{flex:none;width:52px}.node canvas{filter:drop-shadow(0 3px 4px #0004)}.node b{display:block;font-weight:900;line-height:1.35}.node span span{display:block;font-size:14px;line-height:1.5}.void{height:62px;border:3px dashed var(--on);border-radius:6px}
+dialog{border:0;padding:0;margin:auto;width:min(560px,100%);max-width:100%;max-height:100dvh;background:var(--stage);color:var(--on)}dialog::backdrop{background:#000a}dialog[open]{animation:up .25s var(--rise)}
+.in{padding:10px 20px 28px}.bar{display:flex;justify-content:flex-end}
+#lay{position:relative;width:min(230px,62vw);aspect-ratio:600/920;margin:6px auto 0}#lay>*{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 6px 7px #0004)}
+#lay.go>*{animation:fly 2.4s var(--rise) both}@keyframes fly{0%,38%{transform:translate(var(--x),var(--y))}100%{transform:none}}
+#parts{margin:14px 0 0;padding:0;list-style:none;font-size:15px}#parts li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--on)}#parts b{text-align:right;font-weight:900}
+.sw{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:700;text-align:left;margin-top:6px}.sw i{flex:none;position:relative;width:54px;height:32px;border-radius:16px;box-shadow:inset 0 0 0 3px var(--on)}.sw i::after{content:"";position:absolute;left:7px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--on);transition:transform .13s var(--snap)}.sw[aria-checked=true] i{background:var(--on)}.sw[aria-checked=true] i::after{transform:translateX(22px);background:var(--stage)}
+#pic{display:block;width:100%;margin-top:8px}
+footer{margin-top:34px;font-size:14px}
+@media(min-width:860px){.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 48px;align-items:center}#box,#box.torn{margin:0;height:clamp(420px,calc(100svh - 130px),780px)}#box.torn #snd{top:0}.tree ul{margin-left:27px}#pick{margin-inline:0}h2{font-size:32px}#stubs{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}#book button{width:210px}}
+@media(max-height:600px) and (max-width:859px){#box{height:330px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<header><h1>半券の見本</h1><nav aria-label="画面"><a href="#issue">配る</a><a href="#enter">入る</a><a href="#arrive">届く</a><a href="#keep">ためる</a></nav></header>
+
+<section id="v-issue"><div class="two"><div>
+<div id="pick" role="radiogroup" aria-label="絵柄"></div><p id="d-name" style="text-align:center;font-weight:900" aria-live="polite"></p></div>
+<div><p class="cap" id="i-cap"></p>
+<label>会の題名<input type="text" id="f-title" maxlength="24" autocomplete="off"></label>
+<label>開く人の名前<input type="text" id="f-host" maxlength="12" autocomplete="off"></label>
+<label id="l-at">始まる時刻<input type="time" id="f-at"></label>
+<div id="msg"></div><button class="key wide" id="copy"></button></div></div></section>
+
+<section id="v-enter"><div class="two">
+<div id="box"><button id="snd" aria-pressed="false">音を出す</button><canvas id="cv" aria-hidden="true"></canvas><div id="grip"></div></div>
+<div><p id="hint" aria-live="polite"></p><div id="act"></div></div></div></section>
+
+<section id="v-arrive"><div class="head"><div><p id="a-title" style="font-weight:700"></p><p class="num"><span id="a-n"></span><small>人</small></p></div><p class="cap" id="a-sum"></p></div>
+<ul id="stubs"></ul><div class="kinds" id="kinds"></div>
+<div class="gate"><p><b id="g-t"></b><br>入った人は、翌朝までお礼を押せます。</p><button class="key" id="more">1時間のばす</button></div></section>
+
+<section id="v-keep"><h2 id="k-h"></h2><div id="book"></div><button class="key line wide" id="poster">見せる絵を作る</button>
+<h2 style="margin-top:34px">会のつながり</h2><ul class="tree" id="tree"></ul></section>
+
+<footer>会・名前・人数は見本です。押したものは、この画面の中だけで動きます。</footer>
+</main>
+<dialog id="dlg" aria-labelledby="d-h"><div class="in"><div class="bar"><button class="txt" id="d-x">とじる</button></div><div id="d-b"></div></div></dialog>
+<script>{
+/*ART*/
+/*DRAW*/
+/*GL*/
+/*APP*/
+}</script></body></html>

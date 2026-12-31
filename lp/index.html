@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>もぎり</title>
+<meta name="claude:search" content="オンラインの会に半券を配る道具「もぎり」の紹介ページ。券のミシン目をなぞってちぎると入場でき、手元の半券にお礼のスタンプを押せる。会場に半券が積もる見本、主催者の手順、次の会へのつながり、自分の会の券を試作する欄がある。青・黄・緑・赤の大きな色面のポスターのような見た目。event ticket stub landing page.">
+<meta name="description" content="オンラインの会に、半券を。Discord に URL を1回貼るだけ。来た人はちぎって入り、お礼をスタンプで届けます。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b3a9e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310133a'/%3E%3Ccircle cx='16' cy='15' r='9' fill='%23f0b23a'/%3E%3Cpath d='M0 15h32' stroke='%232b3a9e' stroke-width='2.4' stroke-dasharray='2.4 2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Kaisei+Decol:wght@700&family=Shippori+Mincho+B1:wght@800&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lp.css">
+</head>
+<body>
+<main>
+
+<section id="enter">
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <noscript><img class="still" src="ken.webp" alt="夜汽車と月の絵の券。月のまん中を、ミシン目が横切っている" width="600" height="920"></noscript>
+    <div id="grip"></div>
+    <header><a class="mark" href="#enter">もぎり</a><button id="snd" type="button" aria-pressed="false">音を出す</button></header>
+    <div class="say" id="s0">
+      <h1><span>オンラインの会に、</span><span>半券を。</span></h1>
+      <p>Discord に URL を1回貼るだけ。来た人はちぎって入り、<span class="nb">お礼をスタンプで</span>届けます。</p>
+      <div class="go"><button class="pill" id="tear" type="button">ちぎって入る</button><small id="hint">ミシン目をなぞっても、ちぎれます</small></div>
+    </div>
+    <div class="say" id="s1">
+      <h2><span>お礼は、</span><span>聞きながら押す。</span></h2>
+      <p>登録も名前もなしで、もう入れました。半券は手元に残ります。いいと思ったときに、何回でも。</p>
+      <div class="keys" id="keys"></div>
+      <div class="go"><small id="mine" aria-live="polite">押すと、あなたの半券に残ります</small><button class="txt" id="again" type="button">もう一度ちぎる</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="hall">
+  <canvas id="pile" role="img" aria-label="届いた半券が、会場の画面に積み重なっていく見本"></canvas>
+  <h2><span>ちぎった半券が、</span><span>会場に積もる。</span></h2>
+  <div class="foot">
+    <p class="big"><b id="n">24</b><span>人</span></p>
+    <div><p>会場に映しておくと、入った人の半券が降ってきて、その場で<span class="nb">スタンプが</span>押されます。何回押しても、数えるのは1人。開いた本人は押せず、順位も換金もありません。</p><small id="who">見本の24人です</small></div>
+  </div>
+</section>
+
+<section id="host">
+  <h2><span>主催者は、URL を</span><span>1回貼るだけ。</span></h2>
+  <div class="two">
+    <figure><blockquote>「夜の読書会」の半券です。ちぎって入ってください。途中で抜けても大丈夫です。<br>入場は 23:00 まで。<br><u>https://…/k/k7m2xw4pqa</u></blockquote><figcaption>題名と時刻を決めると、この文ができます</figcaption></figure>
+    <p>貢献の申請も、承認の順番待ちも、手作業の集計もありません。遅れて来る人も、途中で抜ける人も、同じ URL から入れます。</p>
+  </div>
+  <div class="time" role="img" aria-label="20時に始まる会の例。入場できるのは19時30分から23時まで。お礼は翌朝8時まで押せて、8時に自動で集計される">
+    <p style="--w:28%"><span>入場できる</span></p>
+    <p style="--w:100%"><span>お礼を押せる</span><span>自動で集計</span></p>
+    <div><i>19:30</i><i style="left:28%">23:00</i><i>翌朝 8:00</i></div>
+  </div>
+</section>
+
+<section id="next">
+  <h2><span>次の会は、</span><span>聞いていた人が開く。</span></h2>
+  <p>半券を持っている人は、題名を入れるだけで自分の会を開けます。どの会から生まれたかも、記録に残ります。</p>
+  <ol id="line" tabindex="0" aria-label="会のつながりの見本">
+    <li><div></div><b>Discordの歩き方</b><span>ミナ さんが開いた会</span></li>
+    <li><div></div><b>週末の植物観察</b><span>そこにいた、ソウ さんの会</span></li>
+    <li><div></div><b>はじめての電子工作</b><span>そこにいた、カイ さんの会</span></li>
+    <li><div></div><b>はじめてのもぎり</b><span id="own">いま、あなたが持っている半券</span></li>
+  </ol>
+</section>
+
+<section id="yours">
+  <div class="make">
+    <h2><span>あなたなら、</span><span>何の会を開く？</span></h2>
+    <label for="title">会の題名</label>
+    <input id="title" name="title" maxlength="24" autocomplete="off" enterkeyhint="done" placeholder="海の話をしよう">
+    <div class="tabs" id="tabs" role="radiogroup" aria-label="絵柄"></div>
+    <p>開いてみたい人は、このページを教えてくれた人に声をかけてください。券を発行するリンクをお渡しします。</p>
+  </div>
+  <div class="mine" id="ticket" role="img" aria-label="入れた題名でできた券"></div>
+  <footer><p>いま動いているのは、発行から翌朝の集計まで。使いながら固まったら、記録をブロックチェーンに刻み、コードも公開する予定です。</p></footer>
+</section>
+
+</main>
+<script src="art.js"></script>
+<script src="draw.js"></script>
+<script src="gl.js"></script>
+<script src="oto.js"></script>
+<script src="pile.js"></script>
+<script src="lp.js"></script>
+</body>
+</html>

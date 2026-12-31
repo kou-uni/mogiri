@@ -1,0 +1,15 @@
+{
+  "name": "mogiri",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/k/*", "/s/*", "/og/s/*", "/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "KAI", "class_name": "Kai" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Kai"] }],
+  "ratelimits": [
+    { "name": "RL_NEW", "namespace_id": "7001", "simple": { "limit": 10, "period": 60 } },
+    { "name": "RL_WS", "namespace_id": "7002", "simple": { "limit": 400, "period": 60 } }
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

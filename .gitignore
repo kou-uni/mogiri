@@ -1,0 +1,13 @@
+# 鍵と手元の設定（公開しない）
+.issue-key
+.dev.vars
+.env*
+*.local.sh
+
+# 作り直せるもの
+app/dist/
+ticket/index.html
+node_modules/
+.wrangler/
+__pycache__/
+.DS_Store
