@@ -67,7 +67,7 @@ openssl rand -hex 12 | tr -d '\n' > .issue-key && npx wrangler secret put ISSUE_
 Google アナリティクスの測定 ID は、このリポジトリに入れていない。公開するときに差し込む。
 
 ```sh
-GA_ID=G-XXXXXXX GA_HOST=example.com python3 lp/build.py --public <出す先>
+SITE=https://example.com/ GA_ID=G-XXXXXXX python3 lp/build.py --public <出す先>
 ```
 
 - 指定したホスト名で開いたときだけ動く。複製したサイトの数字は混ざらない
